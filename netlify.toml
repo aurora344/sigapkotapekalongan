@@ -1,0 +1,15 @@
+[build]
+  publish = "public"
+  command = "echo Build SiGAP"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  external_node_modules = ["express", "pg"]
+
+# Semua permintaan /api/* diteruskan ke fungsi "api" (Express di server.js)
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
